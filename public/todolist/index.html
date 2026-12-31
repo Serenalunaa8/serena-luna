@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todolist App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <h1>Todolist App</h1>
+      <p class="task-counter">0 tugas belum selesai</p>
+    </header>
+
+    <!-- Form Tambah Tugas -->
+    <section class="add-form" aria-label="Tambah tugas baru">
+      <div class="add-form__inputs">
+        <input
+          type="text"
+          id="input-task"
+          placeholder="Tambahkan tugas baru..."
+          autocomplete="off"
+          aria-label="Deskripsi tugas"
+          maxlength="500"
+        />
+        <input
+          type="date"
+          id="input-deadline"
+          aria-label="Tanggal deadline (opsional)"
+        />
+        <button type="button" id="btn-add-task" aria-label="Tambah tugas">
+          + Tambah
+        </button>
+      </div>
+      <p class="error-message" id="error-task" role="alert" aria-live="polite" hidden></p>
+    </section>
+
+    <!-- Filter Bar -->
+    <nav class="filter-bar" aria-label="Filter tugas">
+      <button
+        type="button"
+        class="filter-btn filter-btn--active"
+        data-filter="all"
+        aria-pressed="true"
+      >
+        Semua
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        data-filter="active"
+        aria-pressed="false"
+      >
+        Aktif
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        data-filter="completed"
+        aria-pressed="false"
+      >
+        Selesai
+      </button>
+    </nav>
+
+    <!-- Daftar Tugas -->
+    <main>
+      <ul id="task-list" aria-label="Daftar tugas" role="list">
+        <!-- Task items dirender oleh JavaScript -->
+      </ul>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" hidden>
+        <p>Belum ada tugas. Tambahkan tugas baru di atas!</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button
+        type="button"
+        id="btn-clear-completed"
+        disabled
+        aria-label="Hapus semua tugas yang sudah selesai"
+      >
+        Hapus Selesai
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div
+    class="notification"
+    id="notification"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    hidden
+  >
+    <span class="notification__message"></span>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
